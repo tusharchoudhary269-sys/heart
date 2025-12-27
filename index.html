@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- First Screen -->
+    <div class="welcome" id="welcome">
+        <h1>This is for you</h1>
+        <p>Click the heart to open</p>
+        <div class="heart" onclick="openProposal()">❤️</div>
+    </div>
+
+    <!-- Proposal Screen -->
+    <div class="container hidden" id="proposal">
+        <h1>Hey ❤️</h1>
+        <p>
+            From the moment you came into my life, everything felt brighter.
+            Every smile of yours makes my day better.
+        </p>
+
+        <h2>I want to tell you something </h2>
+
+        <div class="buttons">
+            <button class="okk tell" onclick="showVideo()">ok tell 💕</button>
+            
+
+            <button class="wait" onclick="showImages()">wait i want to show you something 🙈</button>
+
+        </div>
+        
+    </div>
+<!-- Image Screen -->
+<div class="image-screen hidden" id="imageScreen">
+    <h1>Some memories for you ❤️</h1>
+    <!-- Audio for playful song -->
+<audio id="bgMusic" src="Perfect-(Mr-Jat.in).mp3" preload="auto"></audio>
+
+
+    <div class="image-slider">
+        <img src="WhatsApp Image 2025-12-27 at 10.06.01 AM.jpeg">
+        <img src="WhatsApp Image 2025-12-27 at 10.06.02 AM (1).jpeg">
+        <img src="WhatsApp Image 2025-12-27 at 10.06.02 AM (2).jpeg">
+        <img src="WhatsApp Image 2025-12-27 at 10.06.02 AM.jpeg">
+        <img src="WhatsApp Image 2025-12-27 at 10.06.03 AM (1).jpeg">
+        <img src="WhatsApp Image 2025-12-27 at 10.06.03 AM.jpeg">
+        <img src="WhatsApp Image 2025-12-27 at 10.11.05 AM.jpeg">
+        <img src="WhatsApp Image 2025-12-27 at 10.11.06 AM.jpeg">
+    </div>
+    <h3>Every time I look at you, I get lost in your eyes—they’re like windows to a world I never want to leave. Your ears, so delicate, carry the sweetest of whispers, and your nose… perfectly shaped, just like every little thing about you that I adore. And oh, your smile! Those mischievous yellow-white teeth have this playful charm that can tease anyone, especially me. Honestly, I don’t want to make you feel like just another person by sending a simple reel saying, “You’re my best person of 2025.” That’s too ordinary for someone as extraordinary as you. I want to do something unique, something that matches the magic of who you truly are, because you deserve nothing less than extraordinary.</h3>
+</div>
+<!-- Video Screen -->
+<div class="video-screen hidden" id="videoScreen">
+    <h2>Watch this for me ❤️</h2>
+    <video id="myVideo" width="600" controls>
+        <source src="WhatsApp Video 2025-12-27 at 10.47.17 AM.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <!-- Options after video -->
+<div class="choices hidden" id="finalChoices">
+    <h2>Now tell me 🥺❤️</h2>
+
+    <button class="choice-btn yes">
+        <a href="heart.html">
+        Be my Gauri 💖 <br>
+        Trust me, I will never leave you 
+        </a>
+    </button>
+
+
+
+    <button class="choice-btn funny">
+        Itni mehnat karne ke liye 😌 <br>
+        option 1 hi select kar lo
+    </button>
+</div>
+
+</div>
+
+
+    <script>
+function openProposal() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("proposal").classList.remove("hidden");
+}
+
+function showImages() {
+    document.getElementById("proposal").style.display = "none";
+    document.getElementById("imageScreen").classList.remove("hidden");
+}
+function showImages() {
+    document.getElementById("proposal").style.display = "none";
+    document.getElementById("imageScreen").classList.remove("hidden");
+
+    // Play the music
+    var music = document.getElementById("bgMusic");
+    music.play();
+}
+function showVideo() {
+    document.getElementById("proposal").style.display = "none";  // hide proposal
+    const videoScreen = document.getElementById("videoScreen");
+    videoScreen.classList.remove("hidden");  // show video screen
+
+    const video = document.getElementById("myVideo");
+
+    // force reflow so browser renders the video properly
+    videoScreen.offsetHeight;
+    video.style.display = "block";
+
+    // play video safely
+    video.play().catch(error => {
+        console.log("Video autoplay blocked, please click to play.");
+    });
+}
+function showVideo() {
+    document.getElementById("proposal").style.display = "none";
+
+    const videoScreen = document.getElementById("videoScreen");
+    videoScreen.classList.remove("hidden");
+
+    const video = document.getElementById("myVideo");
+    video.play().catch(() => {
+        console.log("Autoplay blocked");
+    });
+
+    // Jab video khatam ho
+    video.onended = function () {
+        document.getElementById("finalChoices").classList.remove("hidden");
+    };
+}
+
+document.querySelector('.choice-btn.yes').addEventListener('click', function() {
+    // Hide previous screens
+    document.getElementById('videoScreen').style.display = 'none';
+    document.getElementById('finalChoices').style.display = 'none';
+
+    // Show new section
+    const newPage = document.getElementById('newPageSection');
+    newPage.classList.remove('hidden');
+
+    // Start hearts falling
+    createHearts();
+});
+
+document.querySelector('.choice-btn.yes').addEventListener('click', function() {
+    // Hide previous screens
+    document.getElementById('videoScreen').style.display = 'none';
+    document.getElementById('finalChoices').style.display = 'none';
+
+    // Show new section
+    const newPage = document.getElementById('newPageSection');
+    newPage.style.display = 'flex';  // important, not hidden
+    newPage.classList.remove('hidden');
+
+    // Start hearts
+    createHearts();
+});
+
+function createHearts() {
+    const container = document.getElementById('newPageSection');
+
+    for (let i = 0; i < 50; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart-drop';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+        heart.innerText = '❤️';
+        container.appendChild(heart);
+
+        // remove after animation
+        setTimeout(() => heart.remove(), 7000);
+    }
+}
+
+
+</script>
+
+
+</body>
+</html>
